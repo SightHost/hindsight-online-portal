@@ -1,0 +1,499 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalContact from '../components/legal/LegalContact.astro';
+import RegulatorContact from '../components/legal/RegulatorContact.astro';
+import { SITE, LEGAL } from '../data/site';
+
+// Structure follows the Sight Business Solutions privacy policy
+// (ledger-flow-ifrs-beacon src/shared/pages/legal/Privacy.tsx), rewritten for an
+// accounting practice: what a firm collects, its two POPIA roles (responsible
+// party and operator), and only the operators this website and practice
+// actually use. Facts were checked against the code: this site sets no
+// cookies of its own and loads no analytics or advertising scripts.
+const toc = [
+  { id: 'about', label: '1. About this policy' },
+  { id: 'definitions', label: '2. Words we use' },
+  { id: 'what-we-collect', label: '3. What we collect' },
+  { id: 'why', label: '4. Why we use it' },
+  { id: 'operator', label: '5. When we act for you' },
+  { id: 'sharing', label: '6. Who we share it with' },
+  { id: 'cross-border', label: '7. Outside South Africa' },
+  { id: 'security', label: '8. How we protect it' },
+  { id: 'retention', label: '9. How long we keep it' },
+  { id: 'rights', label: '10. Your rights' },
+  { id: 'marketing', label: '11. Direct marketing' },
+  { id: 'cookies', label: '12. Cookies' },
+  { id: 'children', label: '13. Children' },
+  { id: 'other-sites', label: '14. Other websites' },
+  { id: 'changes', label: '15. Changes' },
+  { id: 'contact', label: '16. Contact and complaints' },
+];
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="How Hindsight Online (Pty) Ltd collects, uses, shares and protects personal information, and your rights under POPIA."
+  intro="How we collect, use and protect personal information, in line with the Protection of Personal Information Act, 2013 (POPIA)."
+  toc={toc}
+>
+  <section id="about">
+    <h2><span class="legal-num">1.</span>About this policy</h2>
+    <p>
+      {SITE.legalName} (registration {SITE.registrationNumber}), trading as {SITE.name}, is an
+      accounting, tax and business administration practice and part of the {SITE.parentGroup}. In
+      this policy, "we", "us" and "our" mean {SITE.legalName}.
+    </p>
+    <p>
+      This policy applies to personal information we process when you visit this website, contact
+      us, become our client, or when we handle records on a client's behalf. It explains what we
+      collect, why, who we share it with, how long we keep it and what your rights are.
+    </p>
+    <div class="legal-callout">
+      <p>
+        <strong>In short:</strong> we collect what we need to answer you and to do the work you
+        engage us for. We do not sell personal information. This website sets no cookies of its own
+        and runs no analytics or advertising trackers.
+      </p>
+    </div>
+  </section>
+
+  <section id="definitions">
+    <h2><span class="legal-num">2.</span>Words we use</h2>
+    <p>These words have the meanings POPIA gives them. In plain terms:</p>
+    <dl>
+      <dt>Personal information</dt>
+      <dd>
+        Information about an identifiable, living person or an existing company or other juristic
+        person, such as a name, ID number, contact details, tax number or financial records.
+      </dd>
+      <dt>Data subject</dt>
+      <dd>The person or entity the information is about.</dd>
+      <dt>Processing</dt>
+      <dd>
+        Anything done with personal information, including collecting, storing, using, sharing and
+        deleting it.
+      </dd>
+      <dt>Responsible party</dt>
+      <dd>Whoever decides why and how the information is processed.</dd>
+      <dt>Operator</dt>
+      <dd>Someone who processes information for a responsible party, under a contract.</dd>
+      <dt>Special personal information</dt>
+      <dd>
+        Sensitive categories such as health, race, religion, trade union membership, biometrics and
+        criminal behaviour.
+      </dd>
+    </dl>
+  </section>
+
+  <section id="what-we-collect">
+    <h2><span class="legal-num">3.</span>What we collect</h2>
+
+    <h3>3.1 When you visit this website</h3>
+    <ul>
+      <li>
+        <strong>Technical data:</strong> your IP address, browser and device type, the pages you
+        request and the time of the request. Our hosting provider records these in its logs to
+        deliver and protect the website.
+      </li>
+      <li>
+        <strong>Preferences on your device:</strong> if you switch between light and dark mode, or
+        close the "Talk to us" bar, your browser remembers that choice. It stays on your device and
+        is not sent to us. See section 12.
+      </li>
+    </ul>
+
+    <h3>3.2 When you contact us</h3>
+    <ul>
+      <li>
+        <strong>Contact form:</strong> your name, email address, subject and message, and anything
+        you choose to tell us in it.
+      </li>
+      <li>
+        <strong>Email, phone and visits:</strong> your contact details and what we discuss.
+      </li>
+    </ul>
+
+    <h3>3.3 When you become a client</h3>
+    <ul>
+      <li>
+        <strong>Identity and contact details</strong> of the business and the people we deal with:
+        names, ID or passport numbers, addresses, phone numbers and email addresses.
+      </li>
+      <li>
+        <strong>Client due diligence:</strong> information about who owns and controls the business,
+        including directors, members, shareholders, trustees and beneficial owners, and proof of
+        identity and address, as the Financial Intelligence Centre Act requires.
+      </li>
+      <li>
+        <strong>Tax and registration details:</strong> income tax, VAT, PAYE, UIF and SDL numbers,
+        CIPC registration and related correspondence.
+      </li>
+      <li>
+        <strong>Financial records:</strong> bank statements, invoices, ledgers, payroll records,
+        financial statements and the information in them.
+      </li>
+      <li>
+        <strong>Access to third-party systems</strong> that you authorise us to use for your work,
+        such as SARS eFiling and CIPC. We use these only for the work you engage us for.
+      </li>
+      <li><strong>Billing details:</strong> fees, invoices and payment history.</li>
+    </ul>
+
+    <h3>3.4 Records we handle for our clients</h3>
+    <p>
+      To do bookkeeping, payroll and tax work, we handle information about our clients' own
+      employees, customers, suppliers, directors, trustees and beneficiaries. Payroll work can
+      include special personal information, such as medical aid or trade union deductions. Section
+      5 explains our role here.
+    </p>
+
+    <h3>3.5 Where it comes from</h3>
+    <p>
+      Mostly from you. We may also collect it from public records (such as CIPC), from SARS and
+      other authorities when you authorise us, from your bank statements and other documents you
+      give us, and from your previous accountant when you move to us.
+    </p>
+  </section>
+
+  <section id="why">
+    <h2><span class="legal-num">4.</span>Why we use it</h2>
+    <p>
+      POPIA allows processing only for a lawful reason. We rely on the reasons in section 11 of
+      POPIA, as follows:
+    </p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Purpose</th>
+            <th scope="col">Lawful reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Answering your enquiry and preparing a quote</td>
+            <td>Steps you asked for before a contract; our legitimate interest in replying</td>
+          </tr>
+          <tr>
+            <td>Providing the accounting, tax, payroll and administration services you engage us for</td>
+            <td>Performing our contract with you</td>
+          </tr>
+          <tr>
+            <td>Submitting returns and filings to SARS, CIPC and other authorities for you</td>
+            <td>Performing our contract; complying with the law</td>
+          </tr>
+          <tr>
+            <td>Verifying who you are and who owns and controls your business</td>
+            <td>Complying with the law (Financial Intelligence Centre Act)</td>
+          </tr>
+          <tr>
+            <td>Invoicing, collecting fees and keeping our own accounts</td>
+            <td>Performing our contract; complying with tax and company law</td>
+          </tr>
+          <tr>
+            <td>Keeping professional working papers and meeting professional body rules</td>
+            <td>Complying with the law and professional obligations; our legitimate interest</td>
+          </tr>
+          <tr>
+            <td>Running and securing this website and our systems</td>
+            <td>Our legitimate interest in a secure, working service</td>
+          </tr>
+          <tr>
+            <td>Establishing, exercising or defending legal claims</td>
+            <td>Our legitimate interest</td>
+          </tr>
+          <tr>
+            <td>Telling you about our services</td>
+            <td>Your consent, or, for existing clients, our legitimate interest (see section 11)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We use personal information only for the purpose we collected it for, or a purpose compatible
+      with it. If we need it for something new, we will tell you first and, where the law requires,
+      ask for your consent.
+    </p>
+  </section>
+
+  <section id="operator">
+    <h2><span class="legal-num">5.</span>When we act for you</h2>
+    <p>
+      When we process personal information to do your bookkeeping, payroll or tax work, you remain
+      the responsible party for it and we act as your operator. In that role we:
+    </p>
+    <ul>
+      <li>process it only with your knowledge or authorisation, for the services, or as the law requires;</li>
+      <li>treat it as confidential;</li>
+      <li>keep appropriate security measures in place, as section 19 of POPIA requires;</li>
+      <li>tell you immediately if we believe it has been accessed or acquired without authority;</li>
+      <li>help you, at reasonable cost, to respond to requests from data subjects and the Information Regulator; and</li>
+      <li>return or delete it when the engagement ends, unless the law or our professional duties require us to keep it.</li>
+    </ul>
+    <p>
+      You are responsible for having a lawful reason to give us your employees', customers' and
+      other people's information, and for telling them about it. If you give us special personal
+      information, such as health or trade union details for payroll, please tell us the lawful
+      basis on which you hold it. Our terms with you are set out in our
+      <a href="/terms-of-business">Terms of Business</a> and your engagement letter.
+    </p>
+  </section>
+
+  <section id="sharing">
+    <h2><span class="legal-num">6.</span>Who we share it with</h2>
+    <p>
+      We share personal information only when we need to. <strong>We do not sell it</strong>, rent
+      it or share it for anyone else's advertising.
+    </p>
+
+    <h3>6.1 Service providers (operators)</h3>
+    <p>We use these providers to run the website and the practice:</p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Provider</th>
+            <th scope="col">What they do for us</th>
+            <th scope="col">Information involved</th>
+            <th scope="col">Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cloudflare</td>
+            <td>Hosts this website and runs the contact form</td>
+            <td>Technical data; contact form contents while they are sent</td>
+            <td>Global network, including the United States</td>
+          </tr>
+          <tr>
+            <td>Resend</td>
+            <td>Delivers contact form messages to our inbox</td>
+            <td>Name, email address, subject and message</td>
+            <td>United States</td>
+          </tr>
+          <tr>
+            <td>Google</td>
+            <td>Shows the map on our Contact page</td>
+            <td>Technical data your browser sends when the map loads</td>
+            <td>United States and elsewhere</td>
+          </tr>
+          <tr>
+            <td>Hindsight Consulting (Pty) Ltd (Sight Business Solutions)</td>
+            <td>Accounting, payroll and practice management software we use for client work</td>
+            <td>Client records</td>
+            <td>
+              See its <a href="https://hindsight.africa/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>
+            </td>
+          </tr>
+          <tr>
+            <td>Intuit (QuickBooks Online)</td>
+            <td>Cloud accounting software, for clients whose books we keep on QuickBooks</td>
+            <td>Client accounting records</td>
+            <td>United States and elsewhere</td>
+          </tr>
+          <tr>
+            <td>Draftworx</td>
+            <td>Software for preparing annual financial statements</td>
+            <td>Client financial records</td>
+            <td>South Africa</td>
+          </tr>
+          <tr>
+            <td>Our email, document storage and IT providers</td>
+            <td>Email, file storage and backups</td>
+            <td>Correspondence and documents</td>
+            <td>Varies by provider</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Each provider must protect personal information to a standard no lower than ours and use it
+      only to provide its service to us.
+    </p>
+
+    <h3>6.2 Authorities and others</h3>
+    <ul>
+      <li>
+        <strong>When you instruct us:</strong> SARS, CIPC, the Department of Employment and Labour
+        (UIF and the Compensation Fund), banks, funders and other parties you ask us to deal with.
+      </li>
+      <li>
+        <strong>When the law requires it:</strong> for example a court order, a SARS request, or a
+        report to the Financial Intelligence Centre. The law may prohibit us from telling you about
+        such a report.
+      </li>
+      <li>
+        <strong>Professional oversight:</strong> our professional bodies, for quality reviews under
+        their confidentiality rules.
+      </li>
+      <li>
+        <strong>Our advisers and insurers</strong>, who are bound by confidentiality.
+      </li>
+      <li>
+        <strong>Your new accountant</strong>, when you move your work and ask us to hand over.
+      </li>
+    </ul>
+  </section>
+
+  <section id="cross-border">
+    <h2><span class="legal-num">7.</span>Outside South Africa</h2>
+    <p>
+      Some of the providers in section 6 store or process information outside South Africa. We
+      transfer personal information across borders only as section 72 of POPIA allows: where the
+      recipient is bound by law, binding rules or an agreement that gives protection substantially
+      similar to POPIA, where the transfer is needed to perform our contract with you, or where you
+      have consented.
+    </p>
+  </section>
+
+  <section id="security">
+    <h2><span class="legal-num">8.</span>How we protect it</h2>
+    <p>
+      Section 19 of POPIA requires reasonable technical and organisational measures. Ours include:
+    </p>
+    <ul>
+      <li>encrypted (HTTPS) connections to this website and to the cloud services we use;</li>
+      <li>access limited to the staff who need it for your work, each bound by confidentiality;</li>
+      <li>individual logins for the software we use, rather than shared accounts;</li>
+      <li>
+        <strong>never changing our banking details by email alone.</strong> If you receive a
+        message saying our bank details have changed, call us on the number on this website before
+        you pay; and
+      </li>
+      <li>reviewing our safeguards as risks change.</li>
+    </ul>
+    <p>
+      No system is perfectly secure. If we have reasonable grounds to believe your personal
+      information has been accessed or acquired by an unauthorised person, we will notify you and
+      the Information Regulator as soon as reasonably possible, as section 22 of POPIA requires.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2><span class="legal-num">9.</span>How long we keep it</h2>
+    <p>We keep personal information only as long as we need it, or as the law requires:</p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Record</th>
+            <th scope="col">How long</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enquiries that do not lead to an engagement</td>
+            <td>Up to 12 months, then deleted</td>
+          </tr>
+          <tr>
+            <td>Client files and working papers</td>
+            <td>
+              At least 7 years after the engagement or the relevant period ends, or longer if a law,
+              dispute or investigation requires
+            </td>
+          </tr>
+          <tr>
+            <td>Client due diligence records</td>
+            <td>At least 5 years after the business relationship ends (Financial Intelligence Centre Act)</td>
+          </tr>
+          <tr>
+            <td>Our own accounting and tax records</td>
+            <td>At least 7 years (Companies Act) and 5 years from submission of the return (Tax Administration Act)</td>
+          </tr>
+          <tr>
+            <td>Website technical logs</td>
+            <td>As set by our hosting provider, for security and operation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Your own legal duty to keep your records stays with you. After the retention period we delete
+      or de-identify personal information securely.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2><span class="legal-num">10.</span>Your rights</h2>
+    <p>Under POPIA you have the right to:</p>
+    <ul>
+      <li><strong>be told</strong> when your personal information is collected, and if it has been accessed without authority;</li>
+      <li><strong>ask whether we hold</strong> personal information about you, and for a copy of it;</li>
+      <li><strong>ask us to correct or delete</strong> information that is inaccurate, out of date, incomplete, misleading or unlawfully held;</li>
+      <li><strong>object</strong> to processing based on our legitimate interest, on reasonable grounds;</li>
+      <li><strong>object to direct marketing</strong> at any time;</li>
+      <li><strong>withdraw consent</strong> where we rely on it, without affecting what we did before;</li>
+      <li><strong>not be subject to decisions made solely by automated means</strong> that significantly affect you (we do not make such decisions); and</li>
+      <li><strong>complain</strong> to the Information Regulator.</li>
+    </ul>
+    <p>
+      To use these rights, email <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> with
+      "Privacy request" in the subject. We will need to confirm who you are before we act, and we
+      will respond within a reasonable time, normally 30 days. Some requests can be refused or
+      limited where the law allows, for example where we must keep records by law. Requests for
+      records may also be made under our <a href="/paia-manual">PAIA Manual</a>.
+    </p>
+  </section>
+
+  <section id="marketing">
+    <h2><span class="legal-num">11.</span>Direct marketing</h2>
+    <p>
+      We send electronic marketing only to people who have agreed to receive it, or to existing
+      clients about services similar to those they already use, as section 69 of POPIA allows. Every
+      message tells you how to opt out, free of charge, and we stop when you ask. Service messages
+      about work we are doing for you are not marketing.
+    </p>
+  </section>
+
+  <section id="cookies">
+    <h2><span class="legal-num">12.</span>Cookies</h2>
+    <p>
+      This website sets no cookies of its own and runs no analytics or advertising trackers. Your
+      browser remembers your theme choice and whether you closed the "Talk to us" bar, on your
+      device only. The map on our Contact page is provided by Google, which may set its own
+      cookies when it loads. Our <a href="/cookie-policy">Cookie Policy</a> has the details.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2><span class="legal-num">13.</span>Children</h2>
+    <p>
+      Our services are for businesses and adults, and this website is not aimed at children. We do
+      not knowingly collect personal information directly from anyone under 18. Client records we
+      handle may include information about minors, for example a young employee on a payroll or a
+      beneficiary of a trust. We process it only for the client's work, as the law allows, and with
+      the consent of a competent person where that is required.
+    </p>
+  </section>
+
+  <section id="other-sites">
+    <h2><span class="legal-num">14.</span>Other websites</h2>
+    <p>
+      This website links to other websites, including the Sight Business Solutions applications at
+      hindsight.africa and our social media pages. Their own privacy policies apply when you use
+      them. We are not responsible for how they handle personal information.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="legal-num">15.</span>Changes</h2>
+    <p>
+      We may update this policy when our practices or the law change. The date at the top shows
+      when it last changed. If a change materially affects how we use clients' personal
+      information, we will tell our clients directly.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="legal-num">16.</span>Contact and complaints</h2>
+    <p>
+      Questions, requests and complaints about privacy go to our information officer. Please give
+      us the chance to resolve a concern first.
+    </p>
+    <LegalContact />
+    <p>
+      If you are not satisfied with our response, you may complain to the Information Regulator:
+    </p>
+    <RegulatorContact />
+  </section>
+</LegalLayout>

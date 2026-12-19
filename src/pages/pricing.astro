@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Icon } from 'astro-icon/components';
+import { SITE } from '../data/site';
 
 const plans = [
   {
@@ -43,24 +44,6 @@ const plans = [
   },
 ];
 
-const addons = [
-  {
-    name: 'Social Media Management',
-    note: 'Professional social media presence across all platforms.',
-    price: 'R800 / month',
-  },
-  {
-    name: 'Website Development',
-    note: 'Custom website design and development.',
-    price: 'From R5,000',
-  },
-  {
-    name: 'Mobile Apps',
-    note: 'Access to our mobile accounting and HR applications.',
-    price: 'R500 / month',
-  },
-];
-
 const faqs = [
   {
     q: "What's included in all plans?",
@@ -82,10 +65,37 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Pricing | Hindsight Online"
-  description="Transparent pricing for our financial and compliance solutions. Choose the plan that fits your business needs."
+  title="Accounting Packages and Pricing | Hindsight Online"
+  description="Monthly accounting packages from R1,500. Bookkeeping, VAT, PAYE, income tax and financial statements for South African SMEs, with no hidden fees."
   pageClass="page-pricing"
   currentPage="pricing"
+  schema={[
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@type': 'OfferCatalog',
+      name: 'Monthly accounting packages',
+      itemListElement: plans.map((plan) => ({
+        '@type': 'Offer',
+        name: plan.name,
+        price: plan.amount.replace(/,/g, ''),
+        priceCurrency: 'ZAR',
+        availability: 'https://schema.org/InStock',
+        itemOffered: {
+          '@type': 'Service',
+          name: `${plan.name} accounting package`,
+          description: plan.features.join('. '),
+          provider: { '@id': `${SITE.url}/#organization` },
+        },
+      })),
+    },
+  ]}
 >
   {/* 1. Hero: type only */}
   <section class="hero hero--inner">
@@ -139,19 +149,21 @@ const faqs = [
         }
       </div>
 
-      {/* 3. Add-ons: one container, dividers between rows only */}
+      {/* 3. Everything outside the packages is scoped per client, not price-listed */}
       <div class="addons" data-reveal>
-        {
-          addons.map((addon) => (
-            <div class="addon">
-              <div>
-                <h3>{addon.name}</h3>
-                <p>{addon.note}</p>
-              </div>
-              <span class="addon-price">{addon.price}</span>
-            </div>
-          ))
-        }
+        <div class="addon">
+          <div>
+            <h3>Other services</h3>
+            <p>
+              Payroll, company secretarial and B-BBEE, SARS disputes, independent reviews, NPO
+              compliance and advisory work are scoped and quoted per client.
+            </p>
+          </div>
+          <a href="/products" class="link-arrow">
+            See all services
+            <Icon name="ph:arrow-right" />
+          </a>
+        </div>
       </div>
     </div>
   </section>

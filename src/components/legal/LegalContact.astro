@@ -1,0 +1,18 @@
+---
+import { SITE, CONTACT, ADDRESS_LINE, LEGAL } from '../../data/site';
+---
+
+<div class="legal-callout legal-callout--plain">
+  <dl style="margin-top:0">
+    <dt>Company</dt>
+    <dd>{SITE.legalName}, registration {SITE.registrationNumber}</dd>
+    <dt>Information officer</dt>
+    <dd>{LEGAL.informationOfficer}, {LEGAL.informationOfficerTitle}</dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></dd>
+    <dt>Phone</dt>
+    <dd><a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></dd>
+    <dt>Address</dt>
+    <dd>{ADDRESS_LINE}, South Africa</dd>
+  </dl>
+</div>

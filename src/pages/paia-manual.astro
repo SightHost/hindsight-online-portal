@@ -1,0 +1,416 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalContact from '../components/legal/LegalContact.astro';
+import RegulatorContact from '../components/legal/RegulatorContact.astro';
+import { SITE, CONTACT, ADDRESS_LINE, LEGAL } from '../data/site';
+
+// Section 51 PAIA manual for a private body, in the shape the 2021 PAIA
+// Regulations expect. Adapted from the Sight Business Solutions manual
+// (ledger-flow-ifrs-beacon src/shared/pages/legal/PAIAManual.tsx), with three
+// corrections to that template:
+//   1. Since 30 June 2021 the Information Regulator, not the SAHRC, publishes
+//      the PAIA guide and receives complaints.
+//   2. Fees follow Annexure B of the 2021 Regulations (request fee R140), not
+//      the pre-2021 tariff (R50).
+//   3. PAIA has no internal appeal against a private body. The remedies are a
+//      complaint to the Regulator or an application to court.
+// Shareholdings are deliberately not listed: group policy keeps them off
+// public pages, and PAIA does not require them in the manual.
+const toc = [
+  { id: 'introduction', label: '1. Introduction' },
+  { id: 'details', label: '2. Company and contact details' },
+  { id: 'guide', label: '3. The Regulator\'s guide' },
+  { id: 'automatic', label: '4. Records available without a request' },
+  { id: 'legislation', label: '5. Records kept under other laws' },
+  { id: 'records', label: '6. Records we hold' },
+  { id: 'popia', label: '7. Processing of personal information' },
+  { id: 'request', label: '8. How to make a request' },
+  { id: 'fees', label: '9. Fees' },
+  { id: 'refusal', label: '10. Grounds for refusal' },
+  { id: 'remedies', label: '11. If you are unhappy with the outcome' },
+  { id: 'availability', label: '12. Availability and updates' },
+];
+---
+
+<LegalLayout
+  title="PAIA Manual"
+  description="Hindsight Online (Pty) Ltd's manual under section 51 of the Promotion of Access to Information Act, including how to request records and the fees that apply."
+  intro="Our manual under section 51 of the Promotion of Access to Information Act, 2000 (PAIA). It describes the records we hold and how to ask for access to them."
+  toc={toc}
+>
+  <section id="introduction">
+    <h2><span class="legal-num">1.</span>Introduction</h2>
+    <p>
+      PAIA gives effect to the constitutional right of access to information held by private bodies
+      where that information is required to exercise or protect a right. This manual is published
+      by {SITE.legalName}, a private body, in terms of section 51 of PAIA and the Regulations
+      Relating to the Promotion of Access to Information, 2021.
+    </p>
+    <p>It helps you to:</p>
+    <ul>
+      <li>know what categories of records we hold and which are available without a formal request;</li>
+      <li>understand how to make a request, what it costs and how long it takes;</li>
+      <li>know how we process personal information under POPIA; and</li>
+      <li>know what to do if you are not satisfied with our decision.</li>
+    </ul>
+  </section>
+
+  <section id="details">
+    <h2><span class="legal-num">2.</span>Company and contact details</h2>
+    <dl>
+      <dt>Registered name</dt>
+      <dd>{SITE.legalName}</dd>
+      <dt>Trading name</dt>
+      <dd>{SITE.name}</dd>
+      <dt>Registration number</dt>
+      <dd>{SITE.registrationNumber}</dd>
+      <dt>Business</dt>
+      <dd>Accounting, tax, payroll and business administration services</dd>
+      <dt>Head of the private body</dt>
+      <dd>{LEGAL.informationOfficer}, Director</dd>
+      <dt>Information officer</dt>
+      <dd>{LEGAL.informationOfficer}</dd>
+      <dt>Email</dt>
+      <dd><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></dd>
+      <dt>Phone</dt>
+      <dd><a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></dd>
+      <dt>Physical and postal address</dt>
+      <dd>{ADDRESS_LINE}, South Africa</dd>
+      <dt>Website</dt>
+      <dd>{SITE.url.replace('https://', '')}</dd>
+    </dl>
+    <p>
+      Address PAIA and POPIA requests to the information officer, with "PAIA request" in the
+      subject line.
+    </p>
+  </section>
+
+  <section id="guide">
+    <h2><span class="legal-num">3.</span>The Regulator's guide</h2>
+    <p>
+      Under section 10 of PAIA, the Information Regulator has published a guide on how to use PAIA
+      and POPIA to exercise your rights. It is available in each official language from the
+      Regulator's website and offices, and a copy may be inspected at our office during business
+      hours.
+    </p>
+    <RegulatorContact />
+  </section>
+
+  <section id="automatic">
+    <h2><span class="legal-num">4.</span>Records available without a request</h2>
+    <p>
+      We have not published a notice under section 52 of PAIA. The information on our website,
+      including our services, prices, Privacy Policy, Terms of Use, Terms of Business, Cookie Policy
+      and this manual, is freely available without a request or fee.
+    </p>
+  </section>
+
+  <section id="legislation">
+    <h2><span class="legal-num">5.</span>Records kept under other laws</h2>
+    <p>
+      We keep records as required by the following laws, among others. Some of these records may be
+      available under those laws as well as under PAIA:
+    </p>
+    <ul>
+      <li>Basic Conditions of Employment Act 75 of 1997</li>
+      <li>Companies Act 71 of 2008</li>
+      <li>Compensation for Occupational Injuries and Diseases Act 130 of 1993</li>
+      <li>Consumer Protection Act 68 of 2008</li>
+      <li>Electronic Communications and Transactions Act 25 of 2002</li>
+      <li>Employment Equity Act 55 of 1998</li>
+      <li>Financial Intelligence Centre Act 38 of 2001</li>
+      <li>Income Tax Act 58 of 1962</li>
+      <li>Labour Relations Act 66 of 1995</li>
+      <li>Promotion of Access to Information Act 2 of 2000</li>
+      <li>Protection of Personal Information Act 4 of 2013</li>
+      <li>Skills Development Levies Act 9 of 1999</li>
+      <li>Tax Administration Act 28 of 2011</li>
+      <li>Unemployment Insurance Act 63 of 2001 and Unemployment Insurance Contributions Act 4 of 2002</li>
+      <li>Value-Added Tax Act 89 of 1991</li>
+    </ul>
+  </section>
+
+  <section id="records">
+    <h2><span class="legal-num">6.</span>Records we hold</h2>
+    <p>
+      We hold the following subjects and categories of records. Listing a category does not mean
+      access will be given: each request is considered under PAIA, including the grounds for
+      refusal in section 10.
+    </p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Subject</th>
+            <th scope="col">Categories of records</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Company secretarial</td>
+            <td>
+              Memorandum of Incorporation, CIPC registration documents, registers of directors,
+              minutes and resolutions of directors and shareholders
+            </td>
+          </tr>
+          <tr>
+            <td>Finance and tax</td>
+            <td>
+              Accounting records, annual financial statements, bank statements, invoices, tax returns
+              and SARS correspondence, VAT and PAYE records
+            </td>
+          </tr>
+          <tr>
+            <td>Employees</td>
+            <td>
+              Employment contracts, personnel files, payroll and leave records, UIF, SDL and COIDA
+              records, disciplinary and training records
+            </td>
+          </tr>
+          <tr>
+            <td>Clients</td>
+            <td>
+              Engagement letters, client due diligence records, correspondence, working papers, and
+              the clients' accounting, tax, payroll and statutory records we hold for them
+            </td>
+          </tr>
+          <tr>
+            <td>Suppliers and service providers</td>
+            <td>Contracts, operator agreements, invoices and correspondence</td>
+          </tr>
+          <tr>
+            <td>Operations and IT</td>
+            <td>Software licences, IT and security records, insurance policies, leases</td>
+          </tr>
+          <tr>
+            <td>Professional</td>
+            <td>Professional body memberships, tax practitioner registrations, quality review records</td>
+          </tr>
+          <tr>
+            <td>Marketing</td>
+            <td>Website content, enquiries received through the website, marketing preferences</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Many client records belong to our clients and contain their confidential and commercial
+      information. A request for them will normally be refused unless it comes from, or is
+      authorised by, the client concerned.
+    </p>
+  </section>
+
+  <section id="popia">
+    <h2><span class="legal-num">7.</span>Processing of personal information</h2>
+    <p>
+      Section 51(1)(c) of PAIA requires this summary. Our <a href="/privacy">Privacy Policy</a> has
+      the full detail.
+    </p>
+
+    <h3>7.1 Purposes</h3>
+    <p>
+      To provide accounting, tax, payroll and business administration services; to verify clients
+      under the Financial Intelligence Centre Act; to make submissions to authorities on clients'
+      instructions; to employ staff and engage suppliers; to keep our own records; to run and
+      secure our website and systems; and to comply with the law.
+    </p>
+
+    <h3>7.2 Data subjects and categories of information</h3>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Data subjects</th>
+            <th scope="col">Personal information</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clients and their directors, members, trustees and owners</td>
+            <td>
+              Names, ID and registration numbers, contact details, tax numbers, ownership and
+              control information, financial records, correspondence
+            </td>
+          </tr>
+          <tr>
+            <td>Clients' employees, customers and suppliers</td>
+            <td>
+              Information in the records we process for clients, including payroll details and, where
+              relevant, special personal information such as medical aid or trade union deductions
+            </td>
+          </tr>
+          <tr>
+            <td>Enquirers and website visitors</td>
+            <td>Names, contact details, messages, and technical data such as IP addresses</td>
+          </tr>
+          <tr>
+            <td>Our employees and job applicants</td>
+            <td>
+              Identity and contact details, qualifications, employment history, banking and tax
+              details, and information required by labour law
+            </td>
+          </tr>
+          <tr>
+            <td>Suppliers and service providers</td>
+            <td>Contact persons, company details, banking details, contracts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.3 Recipients</h3>
+    <p>
+      SARS, CIPC, the Department of Employment and Labour, the Financial Intelligence Centre and
+      other authorities where the law requires or clients instruct; our professional bodies for
+      quality review; our advisers, auditors and insurers; and the service providers listed in our
+      Privacy Policy, including software and hosting providers.
+    </p>
+
+    <h3>7.4 Transfers outside South Africa</h3>
+    <p>
+      Some of our service providers store or process information outside South Africa, including in
+      the United States. Transfers take place only as section 72 of POPIA allows.
+    </p>
+
+    <h3>7.5 Security measures</h3>
+    <p>
+      Encrypted connections to our website and cloud services; access limited to staff who need it,
+      each bound by confidentiality; individual logins; operator agreements with service providers;
+      a rule that banking details are never changed by email alone; and regular review of our
+      safeguards.
+    </p>
+  </section>
+
+  <section id="request">
+    <h2><span class="legal-num">8.</span>How to make a request</h2>
+    <ol>
+      <li>
+        <strong>Use Form 2.</strong> Complete the prescribed request form (Form 2 of the 2021 PAIA
+        Regulations), available from the
+        <a href="https://inforegulator.org.za/paia-forms/" target="_blank" rel="noopener noreferrer">Information Regulator's website</a>
+        or from our information officer.
+      </li>
+      <li>
+        <strong>Describe the record</strong> in enough detail for us to identify it, and say in
+        what form you want access (for example a copy or an inspection).
+      </li>
+      <li>
+        <strong>State the right</strong> you want to exercise or protect, and explain why you need
+        the record for it. Section 53 of PAIA requires this for requests to private bodies.
+      </li>
+      <li>
+        <strong>Prove your identity</strong> with a copy of your ID, and if you request on behalf of
+        someone else, proof of your authority.
+      </li>
+      <li>
+        <strong>Send it</strong> to the information officer by email to
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>, or deliver it to our office by
+        appointment.
+      </li>
+      <li><strong>Pay the request fee</strong> where it applies (section 9).</li>
+    </ol>
+    <p>
+      If you need help completing the form, for example because of a disability, the information
+      officer will assist you free of charge.
+    </p>
+
+    <h3>8.1 Timelines</h3>
+    <ul>
+      <li>We will decide within <strong>30 days</strong> of receiving a complete request.</li>
+      <li>
+        We may extend this once by up to <strong>30 more days</strong> where the law allows, for
+        example for a large volume of records. We will tell you in writing, with reasons.
+      </li>
+      <li>
+        If a request involves a third party's information, we must notify them, and they have
+        <strong>21 days</strong> to make representations before we decide.
+      </li>
+      <li>If we do not decide within the time allowed, the request is regarded as refused.</li>
+    </ul>
+
+    <h3>8.2 Personal information about you</h3>
+    <p>
+      To ask whether we hold personal information about you, or for a copy or correction, you may
+      also follow the simpler process in section 10 of our <a href="/privacy">Privacy Policy</a>.
+    </p>
+  </section>
+
+  <section id="fees">
+    <h2><span class="legal-num">9.</span>Fees</h2>
+    <p>Fees are prescribed by Annexure B to the 2021 PAIA Regulations:</p>
+    <ul>
+      <li>
+        <strong>Request fee: R140.00</strong>, payable before we process the request. It is not
+        payable if you are requesting personal information about yourself.
+      </li>
+      <li>
+        <strong>Access fee</strong>, payable before access is given, to cover reproduction (for
+        example R2.00 per A4 page for a photocopy or printed copy), search and preparation time, and
+        postage, at the prescribed rates.
+      </li>
+      <li>
+        <strong>Deposit:</strong> if search and preparation will take more than the time the
+        Regulations allow without charge, we may ask for a deposit of up to one third of the access
+        fee before we start.
+      </li>
+    </ul>
+    <p>
+      The current prescribed amounts are published on the
+      <a href="https://inforegulator.org.za/paia/" target="_blank" rel="noopener noreferrer">Information Regulator's website</a>.
+      We will tell you in writing what is payable before you incur any cost. If access is refused,
+      any deposit is refunded.
+    </p>
+  </section>
+
+  <section id="refusal">
+    <h2><span class="legal-num">10.</span>Grounds for refusal</h2>
+    <p>We may or must refuse access in the circumstances set out in Chapter 4 of Part 3 of PAIA, including to protect:</p>
+    <ul>
+      <li>the privacy of a third party who is a natural person (section 63);</li>
+      <li>a third party's commercial information (section 64);</li>
+      <li>confidential information of a third party, where disclosure would breach a duty of confidence (section 65);</li>
+      <li>the safety of individuals and the protection of property (section 66);</li>
+      <li>records privileged from production in legal proceedings (section 67);</li>
+      <li>our own commercial information (section 68); and</li>
+      <li>research information of a third party or of ours (section 69).</li>
+    </ul>
+    <p>
+      We may also refuse a request that is manifestly frivolous or vexatious, or would substantially
+      and unreasonably divert our resources. Section 70 requires us to grant access despite these
+      grounds where disclosure would reveal a serious contravention of the law or an imminent and
+      serious public safety or environmental risk, and the public interest clearly outweighs the
+      harm. If we refuse, we will give reasons.
+    </p>
+  </section>
+
+  <section id="remedies">
+    <h2><span class="legal-num">11.</span>If you are unhappy with the outcome</h2>
+    <p>
+      PAIA does not provide an internal appeal against a decision of a private body. If you are not
+      satisfied with our decision on access, fees, an extension or the form of access, you may:
+    </p>
+    <ul>
+      <li>
+        <strong>complain to the Information Regulator</strong> on its prescribed complaint form,
+        within 180 days of our decision (section 77A); or
+      </li>
+      <li><strong>apply to court</strong> within 180 days of our decision (section 78).</li>
+    </ul>
+    <p>The Regulator's contact details are in section 3.</p>
+  </section>
+
+  <section id="availability">
+    <h2><span class="legal-num">12.</span>Availability and updates</h2>
+    <p>This manual is available:</p>
+    <ul>
+      <li>on our website at {SITE.url.replace('https://', '')}/paia-manual;</li>
+      <li>for inspection at our office during business hours, free of charge; and</li>
+      <li>from the information officer on request.</li>
+    </ul>
+    <p>
+      We review this manual regularly and update it when our details or practices change. The date
+      at the top shows the current version.
+    </p>
+    <LegalContact />
+  </section>
+</LegalLayout>

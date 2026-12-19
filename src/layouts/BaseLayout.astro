@@ -7,31 +7,157 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import StickyCTA from '../components/StickyCTA.astro';
 
+import { SITE, CONTACT, ADDRESS, SOCIAL, OPENING_HOURS, PAGE_TITLES } from '../data/site';
+
 interface Props {
   title: string;
   description: string;
   pageClass: string;
-  currentPage: 'home' | 'products' | 'applications' | 'pricing' | 'contact';
+  /** Omitted on pages that are not in the navigation, such as the 404. */
+  currentPage?: 'home' | 'products' | 'applications' | 'pricing' | 'contact';
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
   ogTitle?: string;
   ogDescription?: string;
-  /** Absolute-from-root path of the LCP image, preloaded when present. */
-  preloadImage?: string;
+  /** Absolute-from-root path of a page-specific share card. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Extra JSON-LD for this page, merged into the sitewide graph. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, pageClass, currentPage, ogTitle, ogDescription, preloadImage } =
-  Astro.props;
+const {
+  title,
+  description,
+  pageClass,
+  currentPage,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogImageAlt,
+  schema = [],
+  noindex = false,
+} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Every crawler that matters wants an absolute URL here. WhatsApp in
+// particular will not follow a root-relative path and will not resolve a
+// redirect, so the card is emitted fully qualified.
+const shareImage = new URL(ogImage ?? SITE.ogImage, Astro.site).href;
+const shareImageAlt = ogImageAlt ?? SITE.ogImageAlt;
+
+// The business itself. One node, referenced by @id from everything else, so
+// Google resolves the pages, the site and the organisation as one entity.
+const businessId = `${SITE.url}/#organization`;
+
+const business = {
+  '@type': ['AccountingService', 'ProfessionalService'],
+  '@id': businessId,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  description: SITE.description,
+  foundingDate: SITE.founded,
+  email: CONTACT.email,
+  telephone: CONTACT.phone,
+  priceRange: 'R1500-R4000',
+  currenciesAccepted: 'ZAR',
+  paymentAccepted: 'Bank transfer, Debit order, Credit card',
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL(SITE.logo, Astro.site).href,
+  },
+  image: shareImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${ADDRESS.street}, ${ADDRESS.suburb}`,
+    addressLocality: ADDRESS.locality,
+    addressRegion: ADDRESS.region,
+    postalCode: ADDRESS.postalCode,
+    addressCountry: ADDRESS.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: ADDRESS.latitude,
+    longitude: ADDRESS.longitude,
+  },
+  areaServed: { '@type': 'Country', name: 'South Africa' },
+  openingHoursSpecification: OPENING_HOURS.map((slot) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: slot.days,
+    opens: slot.opens,
+    closes: slot.closes,
+  })),
+  knowsAbout: [
+    'Bookkeeping',
+    'VAT submissions',
+    'PAYE',
+    'Income tax returns',
+    'SARS eFiling',
+    'Annual financial statements',
+    'CIPC company registration',
+    'Payroll',
+  ],
+  sameAs: [...SOCIAL],
+};
+
+// The trail Google prints under a result. Home-only pages get no breadcrumb,
+// which is what the spec asks for rather than a one-item list.
+const trail = PAGE_TITLES[Astro.url.pathname.replace(/\/$/, '')];
+
+const breadcrumb = trail
+  ? [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+          { '@type': 'ListItem', position: 2, name: trail, item: canonical.href },
+        ],
+      },
+    ]
+  : [];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      publisher: { '@id': businessId },
+      inLanguage: 'en-ZA',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': canonical.href,
+      url: canonical.href,
+      name: title,
+      description,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: { '@id': businessId },
+      inLanguage: 'en-ZA',
+    },
+    ...breadcrumb,
+    ...schema,
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-ZA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Hindsight Online" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
     <link rel="canonical" href={canonical} />
 
     {/* Generated icon set. The files live in public/Favicon/, so the paths are
@@ -54,18 +180,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="msapplication-TileColor" content="#ffffff" />
     <meta name="msapplication-TileImage" content="/Favicon/ms-icon-144x144.png" />
 
+    {/* Link previews. WhatsApp, Facebook and LinkedIn all read the og:*
+        block; WhatsApp only renders the large card when the image is
+        absolute, is declared with explicit dimensions and comes back well
+        under 300 KB, which the 1200x630 JPEG in public/images/ satisfies. */}
     <meta property="og:title" content={ogTitle ?? title} />
     <meta property="og:description" content={ogDescription ?? description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Hindsight Online" />
-    <meta property="og:image" content={new URL('/Favicon/ms-icon-310x310.png', Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
 
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle ?? title} />
+    <meta name="twitter:description" content={ogDescription ?? description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
 
     <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f120c" media="(prefers-color-scheme: dark)" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 
     {/* Applied before first paint so the chosen theme never flashes. */}
     <script is:inline>

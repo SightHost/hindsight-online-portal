@@ -1,0 +1,144 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalContact from '../components/legal/LegalContact.astro';
+import { SITE } from '../data/site';
+
+// Structure from the Sight Business Solutions cookie policy
+// (ledger-flow-ifrs-beacon src/shared/pages/legal/CookiePolicy.tsx). The
+// inventory below is this site's real one, checked against the code:
+//   localStorage  hs-theme          src/components/Navbar.astro, BaseLayout.astro
+//   sessionStorage hs-cta-dismissed src/components/StickyCTA.astro
+//   Google Maps iframe              src/pages/contact.astro
+// No analytics, advertising or tag-manager scripts are loaded. If one is ever
+// added, this page and the Privacy Policy must change with it.
+const toc = [
+  { id: 'summary', label: '1. Summary' },
+  { id: 'what', label: '2. What cookies are' },
+  { id: 'ours', label: '3. What this website stores' },
+  { id: 'third-party', label: '4. Third-party content' },
+  { id: 'host', label: '5. Our hosting provider' },
+  { id: 'control', label: '6. Your choices' },
+  { id: 'changes', label: '7. Changes and contact' },
+];
+---
+
+<LegalLayout
+  title="Cookie Policy"
+  description="What the Hindsight Online website stores in your browser, which third parties may set cookies, and how to control them."
+  intro="What this website stores in your browser, and how to control it."
+  toc={toc}
+>
+  <section id="summary">
+    <h2><span class="legal-num">1.</span>Summary</h2>
+    <div class="legal-callout">
+      <p>
+        <strong>This website sets no cookies of its own, and runs no analytics, advertising or
+        tracking scripts.</strong> It remembers two display choices in your browser. The map on our
+        Contact page comes from Google, which may set its own cookies when the map loads.
+      </p>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2><span class="legal-num">2.</span>What cookies are</h2>
+    <p>
+      Cookies are small text files a website stores in your browser. Browsers also offer similar
+      storage, called local storage and session storage, which websites can use to remember
+      settings. This policy covers all of them. {SITE.legalName} ("we") is responsible for this
+      website.
+    </p>
+  </section>
+
+  <section id="ours">
+    <h2><span class="legal-num">3.</span>What this website stores</h2>
+    <p>
+      These items stay in your browser. They are never sent to us and contain no personal
+      information:
+    </p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Purpose</th>
+            <th scope="col">How long</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>hs-theme</code></td>
+            <td>Local storage</td>
+            <td>Remembers whether you chose light or dark mode</td>
+            <td>Until you clear your browser data</td>
+          </tr>
+          <tr>
+            <td><code>hs-cta-dismissed</code></td>
+            <td>Session storage</td>
+            <td>Remembers that you closed the "Talk to us" bar, so it stays closed</td>
+            <td>Until you close the browser tab</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Both are strictly functional. The website works without them: if your browser blocks them,
+      it simply forgets your choice.
+    </p>
+  </section>
+
+  <section id="third-party">
+    <h2><span class="legal-num">4.</span>Third-party content</h2>
+    <p>
+      Our <a href="/contact">Contact page</a> shows a Google Maps map of our office. When it loads,
+      your browser connects to Google, which receives technical information such as your IP address
+      and may set or read its own cookies. Google decides what those are and how it uses them. See
+      <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">how Google uses cookies</a>
+      and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.
+    </p>
+    <p>
+      No other page loads third-party content that sets cookies. Links to other websites, such as
+      our social media pages, set cookies only once you follow them.
+    </p>
+  </section>
+
+  <section id="host">
+    <h2><span class="legal-num">5.</span>Our hosting provider</h2>
+    <p>
+      This website is delivered by Cloudflare. To protect the site from attacks and automated
+      abuse, Cloudflare may set a strictly necessary security cookie (such as
+      <code>__cf_bm</code>) that helps it tell people from bots. It does not track you across other
+      websites. See
+      <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">Cloudflare's cookie list</a>.
+    </p>
+  </section>
+
+  <section id="control">
+    <h2><span class="legal-num">6.</span>Your choices</h2>
+    <ul>
+      <li>
+        <strong>Block or delete:</strong> every major browser lets you block or delete cookies and
+        site data in its settings. This website keeps working if you do.
+      </li>
+      <li>
+        <strong>The map:</strong> the map loads when you open the Contact page. If you do not want
+        Google to set cookies, block third-party cookies in your browser before you visit it. The
+        written address is shown on the same page, so you do not need the map to find us.
+      </li>
+    </ul>
+    <p>
+      Because we set no optional cookies, there is nothing for you to accept on this website, and
+      we do not show a cookie banner.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="legal-num">7.</span>Changes and contact</h2>
+    <p>
+      If we add anything that stores information in your browser, such as analytics, we will update
+      this policy first and, where the law requires, ask for your consent. See our
+      <a href="/privacy">Privacy Policy</a> for how we handle personal information. Questions:
+    </p>
+    <LegalContact />
+  </section>
+</LegalLayout>

@@ -1,18 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import { SITE } from '../data/site';
 
-const HERO_IMG =
-  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80';
+// Photography is imported rather than linked, so the build resizes it, emits
+// WebP and fingerprints the filenames. See src/assets/photos/README.md.
+import officeInterior from '../assets/photos/office-interior.jpg';
+import reportingDashboard from '../assets/photos/reporting-dashboard.jpg';
+import reviewingRecords from '../assets/photos/reviewing-records.jpg';
+import workingMeeting from '../assets/photos/working-meeting.jpg';
+
+// Rendered width of each slot at the 1200px container, and the fallback for
+// the stacked mobile layout. The 2x entries cover retina screens.
+const HERO_SIZES = '(min-width: 861px) 480px, calc(100vw - 2.5rem)';
+const BENTO_SIZES = '(min-width: 901px) 740px, calc(100vw - 2.5rem)';
+const SPLIT_SIZES = '(min-width: 861px) 510px, calc(100vw - 2.5rem)';
+
+// Named for the structured data only. The headings below stay the copy the
+// page actually reads; these are the plain service names a search engine
+// matches a query against.
+const SERVICE_NAMES = [
+  'Accounting and bookkeeping',
+  'Tax compliance and SARS eFiling',
+  'Annual financial statement compilation',
+  'Company registration and CIPC compliance',
+  'Payroll and PAYE administration',
+  'Business administration and tender support',
+  'Independent reviews and accounting officer reports',
+  'Cloud accounting setup and training',
+  'SARS disputes and tax clearance',
+  'Trust and individual tax returns',
+  'Company secretarial and B-BBEE affidavits',
+  'NPO and NPC compliance',
+  'Business advisory and funding applications',
+  'Outsourced financial management',
+];
 
 const team = [
   {
     name: 'Sipho Mampe',
-    role: 'Chairman / Director',
+    role: 'Chartered Business Accountant in Practice',
     photo: '/images/sipho.jpg',
     width: 293,
     height: 450,
-    bio: 'Brings extensive expertise in financial strategy and compliance. Sipho oversees operations and fosters relationships with Hindsight Consulting and its clients.',
+    bio: 'Leads the practice and signs off on client work, bringing deep expertise in financial reporting, tax and compliance for South African SMEs.',
   },
   {
     name: 'Dineo Rametsi',
@@ -21,6 +53,15 @@ const team = [
     width: 450,
     height: 450,
     bio: 'A skilled leader in financial management, Dineo drives client account oversight and provides strategic direction to ensure operational excellence.',
+  },
+  {
+    // No photo yet. Without one the card shows her initials in the same frame,
+    // so the row stays aligned. Drop the file in public/images and add
+    // photo/width/height here to replace the tile.
+    name: 'Lesego Nyweba',
+    role: 'Accountant',
+    initials: 'LN',
+    bio: 'Works on client books, tax submissions and month-end reporting, keeping records current and deadlines met.',
   },
   {
     name: 'Dr Palesa Seele',
@@ -41,31 +82,35 @@ const partners = [
     name: 'Tsogang Brands',
     note: 'Strategic partnership for comprehensive business solutions.',
   },
-  {
-    name: 'Afrilink Telecoms',
-    note: 'Technology partner for digital solutions and web services.',
-  },
-  {
-    name: 'Afrilink Corporation',
-    note: 'Holding company with a diverse portfolio of services across the SADC region.',
-  },
 ];
 
 const stats = [
   { value: 9, suffix: '', label: 'Years in practice' },
   { value: 500, suffix: '+', label: 'Clients served' },
   { value: 6, suffix: '', label: 'Industries served' },
-  { value: 4, suffix: '', label: 'Professional bodies' },
+  // SAIT and CIBA. SAIPA was removed (owner, 2026-12-19).
+  { value: 2, suffix: '', label: 'Professional bodies' },
 ];
 ---
 
 <BaseLayout
-  title="Hindsight Online | Financial & Compliance Solutions for South African SMEs"
-  description="Tech-driven financial & compliance solutions for South African SMEs. Accounting, tax services, business administration, and digital solutions since 2017."
+  title="Accountants in Sandton for SA SMEs | Hindsight Online"
+  description="Cloud-based accounting, tax and compliance for South African SMEs. Bookkeeping, VAT, PAYE and SARS eFiling from our Sandton office."
   pageClass="page-home"
   currentPage="home"
-  ogTitle="Hindsight Online | Financial & Compliance Solutions"
-  preloadImage={HERO_IMG}
+  ogTitle="Hindsight Online | Accounting, tax and compliance, handled"
+  ogDescription="Cloud-based accounting, tax and business administration for South African SMEs. Registered, compliant, and run from Sandton."
+  schema={[
+    {
+      '@type': 'ItemList',
+      name: 'Services',
+      itemListElement: SERVICE_NAMES.map((name, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Service', name, provider: { '@id': `${SITE.url}/#organization` } },
+      })),
+    },
+  ]}
 >
   {/* 1. Hero: asymmetric split */}
   <section class="hero">
@@ -75,7 +120,7 @@ const stats = [
           <h1 class="h-display hero-title">Accounting and compliance, handled.</h1>
           <p class="lede">
             Cloud-based accounting, tax and business administration for South African SMEs.
-            Registered, compliant, and run from Randburg since 2017.
+            Registered, compliant, and run from Sandton.
           </p>
           <div class="hero-actions">
             <a href="/products" class="btn btn-primary">
@@ -87,11 +132,18 @@ const stats = [
         </div>
 
         <div class="hero-media">
-          <img
-            src={HERO_IMG}
+          {/* The LCP element. Eager and high-priority rather than preloaded:
+              a <link rel="preload"> would name one src, and the browser
+              would then pick a different one out of the srcset and fetch
+              twice. */}
+          <Image
+            src={officeInterior}
             alt="A quiet, glass-partitioned professional office interior"
-            width="1200"
-            height="800"
+            widths={[480, 720, 960]}
+            sizes={HERO_SIZES}
+            format="webp"
+            quality={72}
+            loading="eager"
             fetchpriority="high"
             decoding="async"
           />
@@ -105,9 +157,6 @@ const stats = [
     <div class="container">
       <p class="credentials-label">Registered with and certified by</p>
       <div class="credentials-row">
-        <span class="credential"
-          ><span class="credential-mark">SAIPA</span>
-        </span>
         <span class="credential">
           <img
             src="/images/ciba-logo.png"
@@ -149,11 +198,13 @@ const stats = [
 
       <div class="bento">
         <article class="bento-cell bento-cell--wide bento-cell--media" data-reveal>
-          <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+          <Image
+            src={reportingDashboard}
             alt="A laptop showing a financial reporting dashboard"
-            width="900"
-            height="600"
+            widths={[740, 900, 1480]}
+            sizes={BENTO_SIZES}
+            format="webp"
+            quality={72}
             loading="lazy"
             decoding="async"
           />
@@ -184,11 +235,13 @@ const stats = [
         </article>
 
         <article class="bento-cell bento-cell--wide bento-cell--media" data-reveal style="--i:3">
-          <img
-            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80"
+          <Image
+            src={reviewingRecords}
             alt="Two colleagues reviewing printed financial documents at a desk"
-            width="900"
-            height="600"
+            widths={[740, 900, 1480]}
+            sizes={BENTO_SIZES}
+            format="webp"
+            quality={72}
             loading="lazy"
             decoding="async"
           />
@@ -210,11 +263,13 @@ const stats = [
     <div class="container">
       <div class="split">
         <div class="split-media" data-reveal>
-          <img
-            src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80"
+          <Image
+            src={workingMeeting}
             alt="A working meeting around a table with notebooks and documents"
-            width="900"
-            height="720"
+            widths={[510, 780, 1020]}
+            sizes={SPLIT_SIZES}
+            format="webp"
+            quality={72}
             loading="lazy"
             decoding="async"
           />
@@ -277,14 +332,20 @@ const stats = [
           team.map((member, i) => (
             <article class="team-member" data-reveal style={`--i:${i}`}>
               <div class="team-photo">
-                <img
-                  src={member.photo}
-                  alt={member.name}
-                  width={member.width}
-                  height={member.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {member.photo ? (
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    width={member.width}
+                    height={member.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="team-initials" aria-hidden="true">
+                    {member.initials}
+                  </span>
+                )}
               </div>
               <h3>{member.name}</h3>
               <p class="team-role">{member.role}</p>
@@ -338,10 +399,10 @@ const stats = [
   <section class="section">
     <div class="container">
       <div class="cta-panel on-accent">
-        <h2 class="h-section">One platform for accounting, HR and admin</h2>
+        <h2 class="h-section">Not sure which services you need?</h2>
         <p>
-          Our digital platform brings accounting, HR and business management together, built for
-          South African SMEs.
+          Tell us how your business runs today and we will map the accounting, tax and compliance
+          work against it.
         </p>
         <div class="cta-actions">
           <a href="/contact" class="btn btn-primary">

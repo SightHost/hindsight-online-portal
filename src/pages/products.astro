@@ -1,9 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
-const IMG = 'https://images.unsplash.com/';
-const q = '?auto=format&fit=crop&w=900&q=80';
+// Photography is imported rather than linked, so the build resizes it, emits
+// WebP and fingerprints the filenames. See src/assets/photos/README.md.
+import reviewingRecords from '../assets/photos/reviewing-records.jpg';
+import taxPreparation from '../assets/photos/tax-preparation.jpg';
+
+// Rendered width of each slot at the 1200px container: a featured card gives
+// its media 44% of the full row.
+const FEATURED_SIZES = '(min-width: 861px) 530px, calc(100vw - 2.5rem)';
 
 // The two flagship services lead the page as wide horizontal cards.
 const featured = [
@@ -13,7 +20,7 @@ const featured = [
     // The previous image here was a US IRS tax form, which is the wrong
     // jurisdiction for a SARS practice. Swapped for a neutral document shot
     // until the commissioned photography lands.
-    img: `${IMG}photo-1454165804606-c3d57bc86b40${q}`,
+    img: reviewingRecords,
     alt: 'Two colleagues reviewing printed financial records at a desk',
     features: [
       'Monthly financial statements',
@@ -25,69 +32,120 @@ const featured = [
   {
     title: 'Tax Services',
     blurb: 'Complete tax compliance including VAT, PAYE, Income Tax, and SARS eFiling services.',
-    img: `${IMG}photo-1450101499163-c8848c66ca85${q}`,
+    img: taxPreparation,
     alt: 'A desk with documents and a calculator during tax preparation',
     features: ['VAT submissions', 'PAYE processing', 'Income tax returns', 'SARS eFiling support'],
   },
 ];
 
-const services = [
+// Everything beyond the flagship pair, grouped the way a client looks for it.
+// The list follows what SME accounting firms in Randburg and Johannesburg
+// commonly offer (researched Dec 2026). Cards are text and icon only: there is
+// no honest photo for "B-BBEE affidavit", and a grid of stock shots would
+// repeat the same few images.
+const groups = [
   {
-    title: 'Financial Statement Compilation',
-    blurb: 'Professional financial statement preparation using Draftworx for accurate reporting.',
-    img: `${IMG}photo-1460925895917-afdab827c52f${q}`,
-    alt: 'A laptop displaying a financial reporting dashboard',
-    features: [
-      'Annual financial statements',
-      'Management accounts',
-      'Compliance reporting',
-      'Audit preparation',
+    title: 'Accounting & Reporting',
+    services: [
+      {
+        title: 'Financial Statement Compilation',
+        icon: 'ph:file-text-duotone',
+        blurb: 'Annual financial statements prepared in Draftworx, ready for SARS, the bank and your shareholders.',
+        features: ['Annual financial statements', 'Management accounts', 'Compliance reporting', 'Audit preparation'],
+      },
+      {
+        title: 'Independent Reviews & Accounting Officer Reports',
+        icon: 'ph:file-search-duotone',
+        blurb: 'For companies that need assurance but not a full audit, and close corporations that need an accounting officer.',
+        features: ['Independent reviews', 'Accounting officer reports for CCs', 'Public interest score calculation', 'Audit exemption assessment'],
+      },
+      {
+        title: 'Cloud Accounting Setup & Training',
+        icon: 'ph:cloud-arrow-up-duotone',
+        blurb: 'Your books moved onto cloud software and set up properly from day one.',
+        features: ['QuickBooks, Xero and Sage setup', 'Migration from spreadsheets or desktop software', 'Bank feeds and VAT codes', 'Training for you and your staff'],
+      },
     ],
   },
   {
-    title: 'Business Administration',
-    blurb: 'Complete business compliance including CIPC, COIDA, NCR, and FSCA registrations.',
-    img: `${IMG}photo-1507003211169-0a1dd7228f2d${q}`,
-    alt: 'An organised office workspace used for business administration',
-    features: [
-      'Company registrations',
-      'Compliance monitoring',
-      'Regulatory submissions',
-      'Licence applications',
+    title: 'Tax & SARS',
+    services: [
+      {
+        title: 'SARS Disputes & Tax Clearance',
+        icon: 'ph:scales-duotone',
+        blurb: 'Representation when SARS queries, audits or assesses you, and help getting your tax status back to compliant.',
+        features: ['Verifications and audits', 'Objections and appeals', 'Payment arrangements', 'Tax compliance status PIN'],
+      },
+      {
+        title: 'Trusts & Individual Tax',
+        icon: 'ph:user-duotone',
+        blurb: 'Tax returns and compliance for business owners, sole proprietors and family trusts.',
+        features: ['Personal income tax returns', 'Provisional tax', 'Trust registration and ITR12T returns', 'Sole proprietor accounts'],
+      },
     ],
   },
   {
-    title: 'Tender Opportunities',
-    blurb: 'Identification and management of tender opportunities through eTenders portal access.',
-    img: `${IMG}photo-1560472354-b33ff0c44a43${q}`,
-    alt: 'A boardroom table set for reviewing a tender proposal',
-    features: [
-      'Tender identification',
-      'Proposal assistance',
-      'Compliance checking',
-      'Submission support',
+    title: 'Payroll & People',
+    services: [
+      {
+        title: 'Payroll & Labour Compliance',
+        icon: 'ph:users-three-duotone',
+        blurb: 'Monthly payroll run end to end, with every PAYE, UIF, SDL and COIDA obligation met on time.',
+        features: ['Payslips and payroll runs', 'EMP201 and EMP501 submissions', 'IRP5 certificates', 'UIF uFiling and COIDA returns'],
+      },
     ],
   },
   {
-    title: 'Social Media Engagement',
-    blurb: 'Professional social media management across LinkedIn, Facebook, and Instagram.',
-    img: `${IMG}photo-1611224923853-80b023f02d71${q}`,
-    alt: 'A phone and laptop on a desk used for social media management',
-    features: ['Content creation', 'Community management', 'Brand engagement', 'Analytics reporting'],
+    title: 'Company & Compliance',
+    services: [
+      {
+        title: 'Company Registration & Start-up',
+        icon: 'ph:rocket-launch-duotone',
+        blurb: 'Everything a new business needs registered before it can trade, invoice and employ.',
+        features: ['CIPC company registration', 'SARS income tax and VAT registration', 'UIF and COIDA employer registration', 'Bank account documentation'],
+      },
+      {
+        title: 'Company Secretarial & B-BBEE',
+        icon: 'ph:certificate-duotone',
+        blurb: 'Keep your company in good standing with CIPC and ready for supplier and tender checks.',
+        features: ['CIPC annual returns', 'Director and shareholding changes', 'Beneficial ownership filings', 'B-BBEE affidavits for EMEs and QSEs'],
+      },
+      {
+        title: 'Business Administration',
+        icon: 'ph:buildings-duotone',
+        blurb: 'Industry registrations and licences, including COIDA, NCR and FSCA.',
+        features: ['Industry registrations', 'Compliance monitoring', 'Regulatory submissions', 'Licence applications'],
+      },
+      {
+        title: 'NPO & NPC Compliance',
+        icon: 'ph:hand-heart-duotone',
+        blurb: 'Registration and annual compliance for non-profit organisations and non-profit companies.',
+        features: ['NPO registration', 'PBO tax exemption applications', 'Annual NPO reports', 'Section 18A receipts'],
+      },
+      {
+        title: 'Tender Opportunities',
+        icon: 'ph:briefcase-duotone',
+        blurb: 'Identification and management of tender opportunities through eTenders portal access.',
+        features: ['Tender identification', 'Proposal assistance', 'Compliance checking', 'Submission support'],
+      },
+    ],
   },
   {
-    title: 'Mobile Solutions',
-    blurb: 'Mobile-first applications for accounting and HR management on the go.',
-    img: `${IMG}photo-1563986768609-322da13575f3${q}`,
-    alt: 'A person using a mobile phone to manage business finances',
-    features: ['Mobile accounting', 'HR management', 'Real-time updates', 'Cloud synchronisation'],
-  },
-  {
-    title: 'Digital Services via Afrilink Telecoms',
-    blurb: 'Complete digital solutions including web development, hosting, and email services.',
-    img: `${IMG}photo-1551288049-bebda4e38f71${q}`,
-    alt: 'A monitor and keyboard in a modern digital services workspace',
-    features: ['Website development', 'Domain and hosting', 'Email solutions', 'Technical support'],
+    title: 'Advisory & Growth',
+    services: [
+      {
+        title: 'Business Advisory & Funding Readiness',
+        icon: 'ph:compass-duotone',
+        blurb: 'Numbers you can plan with, and the paperwork lenders and funders ask for.',
+        features: ['Budgets and cash flow forecasts', 'Business plans for funding', 'Loan and grant applications', 'Break-even and pricing analysis'],
+      },
+      {
+        title: 'Outsourced Financial Management',
+        icon: 'ph:chart-line-up-duotone',
+        blurb: 'A part-time finance function for businesses that have outgrown bookkeeping but not yet hired a CFO.',
+        features: ['Monthly management packs', 'KPI tracking', 'Board and shareholder reporting', 'Regular review meetings'],
+      },
+    ],
   },
 ];
 
@@ -102,8 +160,8 @@ const stats = [
 ---
 
 <BaseLayout
-  title="Our Services | Hindsight Online"
-  description="Comprehensive financial and business solutions for South African SMEs including accounting, tax services, and business administration."
+  title="Accounting, Tax & Compliance Services | Hindsight Online"
+  description="Bookkeeping, VAT and PAYE submissions, income tax returns, annual financial statements and CIPC company registration for South African SMEs."
   pageClass="page-products"
   currentPage="products"
 >
@@ -130,11 +188,13 @@ const stats = [
           featured.map((service, i) => (
             <article class="service-card service-card--featured" data-reveal style={`--i:${i}`}>
               <div class="service-media">
-                <img
+                <Image
                   src={service.img}
                   alt={service.alt}
-                  width="900"
-                  height="600"
+                  widths={[530, 800, 1060]}
+                  sizes={FEATURED_SIZES}
+                  format="webp"
+                  quality={72}
                   loading="lazy"
                   decoding="async"
                 />
@@ -162,50 +222,48 @@ const stats = [
     </div>
   </section>
 
-  {/* 3. The remaining six, two columns */}
+  {/* 3. Everything else, grouped by what the client is trying to get done */}
   <section class="section section--sunk">
     <div class="container">
       <div class="section-head">
         <h2 class="h-section">Everything else we handle</h2>
         <p class="body">
-          Compliance, registrations and the digital work that sits alongside the books.
+          Payroll, registrations, SARS and the advisory work that sits alongside the books.
         </p>
       </div>
 
-      <div class="service-grid">
-        {
-          services.map((service, i) => (
-            <article class="service-card" data-reveal style={`--i:${i % 2}`}>
-              <div class="service-media">
-                <img
-                  src={service.img}
-                  alt={service.alt}
-                  width="900"
-                  height="506"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="service-body">
-                <h3 class="h-card">{service.title}</h3>
-                <p>{service.blurb}</p>
-                <ul class="service-features">
-                  {service.features.map((f) => (
-                    <li>
-                      <Icon name="ph:check" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <a href="/contact" class="link-arrow">
-                  Talk to us
-                  <Icon name="ph:arrow-right" />
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+      {
+        groups.map((group) => (
+          <div class="service-group">
+            <h3 class="service-group-title">{group.title}</h3>
+            <div class="service-grid service-grid--compact">
+              {group.services.map((service, i) => (
+                <article class="service-card" data-reveal style={`--i:${i % 3}`}>
+                  <div class="service-body">
+                    <span class="service-icon">
+                      <Icon name={service.icon} />
+                    </span>
+                    <h4 class="h-card">{service.title}</h4>
+                    <p>{service.blurb}</p>
+                    <ul class="service-features">
+                      {service.features.map((f) => (
+                        <li>
+                          <Icon name="ph:check" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <a href="/contact" class="link-arrow">
+                      Talk to us
+                      <Icon name="ph:arrow-right" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
 

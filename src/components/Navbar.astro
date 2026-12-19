@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 
 interface Props {
-  currentPage: 'home' | 'products' | 'applications' | 'pricing' | 'contact';
+  currentPage?: 'home' | 'products' | 'applications' | 'pricing' | 'contact';
 }
 
 const { currentPage } = Astro.props;
@@ -97,20 +97,38 @@ const links = [
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
 
+  const setMenu = (open: boolean) => {
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    menuBtn?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileMenu?.classList.toggle('is-open', open);
+    // The panel is fixed and can scroll internally. Without this the page
+    // behind it scrolls under the open menu on a phone, which reads as the
+    // menu drifting away from the button that opened it.
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
   menuBtn?.addEventListener('click', () => {
-    const open = menuBtn.getAttribute('aria-expanded') === 'true';
-    menuBtn.setAttribute('aria-expanded', String(!open));
-    menuBtn.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
-    mobileMenu?.classList.toggle('is-open', !open);
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // A tap on a link inside the panel navigates, but on the current page it
+  // would otherwise leave the menu open over the destination.
+  mobileMenu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setMenu(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (menuBtn?.getAttribute('aria-expanded') !== 'true') return;
+    setMenu(false);
+    menuBtn.focus();
   });
 
   // Close the menu when the viewport grows past the mobile breakpoint,
   // otherwise it stays open behind the desktop nav.
   const wide = window.matchMedia('(min-width: 901px)');
   wide.addEventListener('change', (e) => {
-    if (!e.matches) return;
-    mobileMenu?.classList.remove('is-open');
-    menuBtn?.setAttribute('aria-expanded', 'false');
+    if (e.matches) setMenu(false);
   });
 
   // Theme toggle. Resolves the current mode from the attribute first and the

@@ -1,0 +1,383 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalContact from '../components/legal/LegalContact.astro';
+import { SITE, CONTACT } from '../data/site';
+
+// Adapted from the firm's master Terms of Engagement
+// (ledger-flow-ifrs-beacon src/domains/firm/engagementLetters/templates/master-terms.md).
+// Every {{placeholder}} in that template is a commercial term that differs per
+// client: fees, payment days, interest, notice period, liability cap. None is
+// invented here. This page states the standing rules and points each variable
+// term to the signed engagement letter, which is where the template puts them.
+const toc = [
+  { id: 'how', label: '1. How these terms work' },
+  { id: 'who', label: '2. Who we are' },
+  { id: 'services', label: '3. Services' },
+  { id: 'your-part', label: '4. Your responsibilities' },
+  { id: 'our-part', label: '5. Our responsibilities' },
+  { id: 'deadlines', label: '6. Time and deadlines' },
+  { id: 'communication', label: '7. Communication and banking details' },
+  { id: 'fees', label: '8. Fees and payment' },
+  { id: 'confidentiality', label: '9. Confidentiality' },
+  { id: 'personal-information', label: '10. Personal information' },
+  { id: 'due-diligence', label: '11. Client due diligence' },
+  { id: 'non-compliance', label: '12. Non-compliance with laws' },
+  { id: 'records', label: '13. Records and ownership' },
+  { id: 'third-parties', label: '14. Third parties' },
+  { id: 'liability', label: '15. Limits on our liability' },
+  { id: 'conflicts', label: '16. Conflicts of interest' },
+  { id: 'complaints', label: '17. Complaints' },
+  { id: 'changing', label: '18. Changing accountants' },
+  { id: 'ending', label: '19. Ending the engagement' },
+  { id: 'general', label: '20. Law and general' },
+];
+---
+
+<LegalLayout
+  title="Terms of Business"
+  description="The standard terms on which Hindsight Online (Pty) Ltd provides accounting, tax, payroll and business administration services."
+  intro="The standard terms on which we provide accounting, tax, payroll and business administration services. Your engagement letter sets out the services, fees and other terms specific to you."
+  toc={toc}
+>
+  <div class="legal-callout" style="margin-bottom:clamp(2rem,4vw,3rem)">
+    <p>
+      <strong>Please read sections 8 (fees and payment), 13 (records) and 15 (liability) with
+      particular care.</strong> They limit our responsibility or place obligations on you.
+    </p>
+  </div>
+
+  <section id="how">
+    <h2><span class="legal-num">1.</span>How these terms work</h2>
+    <p>
+      1.1 These terms, together with the engagement letter and service schedules you sign, form one
+      agreement between you and {SITE.legalName} ("we", "us"). "You" means the client named in the
+      engagement letter.
+    </p>
+    <p>
+      1.2 If your engagement letter conflicts with these terms, the engagement letter applies to
+      that service, except section 15, which always applies.
+    </p>
+    <p>
+      1.3 These terms are published so you can read them before engaging us. Until we have both
+      accepted an engagement letter, they are for information only.
+    </p>
+  </section>
+
+  <section id="who">
+    <h2><span class="legal-num">2.</span>Who we are</h2>
+    <p>
+      2.1 We are an accounting, tax and business administration practice.
+      <strong>We are not a registered audit firm. We do not perform audits, and nothing we do is an
+      audit.</strong> Where we perform an independent review or act as accounting officer, the
+      engagement letter says so and the applicable standards apply.
+    </p>
+    <p>
+      2.2 Your engagement letter names the person responsible for your work and their professional
+      body. Our practitioners are members of the South African Institute of Tax Professionals (SAIT)
+      and the Chartered Institute of Business Accountants (CIBA) and follow those bodies' codes of
+      professional conduct. A copy is available on request.
+    </p>
+    <p>
+      2.3 Other members of our team may do the work under supervision. If the responsible person
+      changes, we will tell you.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2><span class="legal-num">3.</span>Services</h2>
+    <p>3.1 We provide only the services described in the engagement letter and schedules you have signed.</p>
+    <p>3.2 Work outside them needs written agreement first, and we may quote a separate fee.</p>
+    <p>
+      3.3 We review each year whether we can continue to act and whether these terms still fit,
+      and may ask you to confirm or update them.
+    </p>
+  </section>
+
+  <section id="your-part">
+    <h2><span class="legal-num">4.</span>Your responsibilities</h2>
+    <p>
+      4.1 You remain responsible for your business, your records, your decisions and your
+      compliance with the law. Our work supports you; it does not transfer those duties to us.
+    </p>
+    <p>4.2 You must:</p>
+    <ol>
+      <li>give us complete, accurate and timely information, and tell us promptly of relevant changes;</li>
+      <li>keep proper accounting and other records, and adequate internal controls;</li>
+      <li>make management decisions yourself, including approving anything we prepare for you;</li>
+      <li>read what we send you and tell us promptly if something is wrong;</li>
+      <li>pay taxes and other amounts due to authorities on time; and</li>
+      <li>send us letters or notices from any authority within three business days of receiving them.</li>
+    </ol>
+    <p>4.3 If you are a company or other entity, the person who signs confirms that they have authority to bind you.</p>
+  </section>
+
+  <section id="our-part">
+    <h2><span class="legal-num">5.</span>Our responsibilities</h2>
+    <p>5.1 We perform the services with reasonable skill and care, in line with the standards that apply to the work.</p>
+    <p>
+      5.2 We rely on the information you give us. Unless the engagement letter says otherwise, we do
+      not verify it and are not required to find errors, fraud or non-compliance. If we notice
+      something important, we will tell you.
+    </p>
+    <p>
+      5.3 <strong>We do not take management decisions for you or control your financial affairs.</strong>
+      Unless the engagement letter says otherwise in writing, we do not release payments from your
+      accounts.
+    </p>
+  </section>
+
+  <section id="deadlines">
+    <h2><span class="legal-num">6.</span>Time and deadlines</h2>
+    <p>6.1 We work towards the dates in your engagement letter and our shared compliance calendar.</p>
+    <p>
+      6.2 Those dates depend on you meeting the cut-offs we give you. If your information is late or
+      incomplete, we will do what we reasonably can, but we are not responsible for penalties,
+      interest or other losses that result.
+    </p>
+    <p>
+      6.3 Statutory dates can change, and the systems of SARS, CIPC and other authorities can fail.
+      We are not responsible for delays outside our reasonable control.
+    </p>
+  </section>
+
+  <section id="communication">
+    <h2><span class="legal-num">7.</span>Communication and banking details</h2>
+    <p>7.1 We may communicate by email, secure portal and messaging services. Internet communication is not risk free.</p>
+    <p>
+      7.2 <strong>We will never change our banking details by email alone.</strong> Before paying a
+      changed account, call us on <a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>.
+    </p>
+    <p>
+      7.3 An instruction to change your banking details with SARS or another authority needs a
+      signed instruction and a call-back to a person we already know. We may refuse to act until we
+      are satisfied it is genuine.
+    </p>
+  </section>
+
+  <section id="fees">
+    <h2><span class="legal-num">8.</span>Fees and payment</h2>
+    <p>
+      8.1 Your fees, how often they are charged, and the basis on which they are calculated are set
+      out in your engagement letter. Package prices on our website are a guide only.
+    </p>
+    <p>8.2 Disbursements, such as CIPC fees, filing fees and third-party costs, are for your account.</p>
+    <p>
+      8.3 An estimate is not a fixed quote unless we say so in writing. If work will exceed an
+      estimate, we will tell you before doing the extra work.
+    </p>
+    <p>
+      8.4 We may review fees each year and will give you written notice of a change, as set out in
+      your engagement letter. You may end the engagement before the change takes effect.
+    </p>
+    <p>
+      8.5 We do not charge fees for preparing an original or amended tax return that depend on the
+      result achieved.
+    </p>
+    <p>
+      8.6 We may ask for a deposit before starting, or before an unusually large piece of work.
+    </p>
+    <p>
+      8.7 Invoices are payable within the period stated in your engagement letter, without deduction
+      or set-off except as the law allows. <strong>Interest on overdue amounts applies only if your
+      engagement letter sets a rate and you accept it before services are supplied.</strong>
+    </p>
+    <p>
+      8.8 If you do not pay after we have given you 10 business days' written notice, we may suspend
+      work. Before suspending, we will warn you of any statutory deadline we know is close.
+    </p>
+    <p>8.9 If you dispute an invoice, tell us in writing within 20 business days, stating why, and pay the undisputed part.</p>
+  </section>
+
+  <section id="confidentiality">
+    <h2><span class="legal-num">9.</span>Confidentiality</h2>
+    <p>9.1 We keep your information confidential, during and after the engagement.</p>
+    <p>9.2 We may disclose it only:</p>
+    <ol>
+      <li>with your authority;</li>
+      <li>where the law, a court or a regulator requires it, or where a professional duty or right applies;</li>
+      <li>to our staff, professional advisers, insurers and approved service providers who need it and are bound by confidentiality; or</li>
+      <li>for a quality review by our professional body, under its confidentiality rules.</li>
+    </ol>
+    <p>
+      9.3 Information and advice we hold may have to be given to SARS or another authority if it
+      lawfully requires it. If you need legally privileged advice, ask an attorney.
+    </p>
+  </section>
+
+  <section id="personal-information">
+    <h2><span class="legal-num">10.</span>Personal information</h2>
+    <p>
+      10.1 <strong>When we act on your behalf</strong>, such as for bookkeeping and payroll, you are
+      the responsible party under POPIA and we are your operator. We will process personal
+      information only for the services or as the law requires; keep it confidential and secure;
+      notify you immediately if we believe it has been accessed without authority; help you, at
+      reasonable cost, to respond to data subjects and the Information Regulator; and return or
+      delete it when the engagement ends, unless we must keep it.
+    </p>
+    <p>
+      10.2 <strong>When we act for ourselves</strong>, for example to manage our relationship with
+      you, meet our legal duties and keep professional records, we are a responsible party.
+    </p>
+    <p>
+      10.3 You confirm that you are entitled to give us the personal information you provide, and
+      that you have told the people concerned what the law requires.
+    </p>
+    <p>
+      10.4 We use the service providers listed in our <a href="/privacy">Privacy Policy</a>, some of
+      them outside South Africa, and transfer information only as section 72 of POPIA allows. You
+      authorise this. We will tell you of material changes.
+    </p>
+  </section>
+
+  <section id="due-diligence">
+    <h2><span class="legal-num">11.</span>Client due diligence</h2>
+    <p>
+      11.1 We must know who our clients are and who owns and controls them. We may ask for
+      identification, ownership and source-of-funds information, and verify it with third parties.
+      If we cannot complete these checks, we may decline to act or end the engagement.
+    </p>
+    <p>
+      11.2 <strong>We may be legally required to report suspicious or unusual transactions to the
+      Financial Intelligence Centre, and the law may prohibit us from telling you.</strong> A report
+      made in good faith is not a breach of our agreement.
+    </p>
+  </section>
+
+  <section id="non-compliance">
+    <h2><span class="legal-num">12.</span>Non-compliance with laws</h2>
+    <p>
+      12.1 If we become aware of actual or suspected non-compliance with laws, we will raise it with
+      you. If it is not dealt with properly, we may take advice, withdraw, or, where the law or our
+      professional rules require or allow it, report it to an appropriate authority.
+    </p>
+    <p>12.2 We are not responsible for finding non-compliance and do not give legal opinions on it.</p>
+  </section>
+
+  <section id="records">
+    <h2><span class="legal-num">13.</span>Records and ownership</h2>
+    <p>
+      13.1 <strong>Your records stay yours.</strong> Records you give us, and your statutory books,
+      belong to you. We return them on reasonable request and <strong>will not hold them back
+      because of unpaid fees.</strong>
+    </p>
+    <p>13.2 Our working papers, drafts and internal notes belong to us. We may give you copies and may charge reasonable costs.</p>
+    <p>13.3 You may use final deliverables for their agreed purpose once they are paid for.</p>
+    <p>
+      13.4 We may hold back an unpaid final deliverable until it is paid, unless that would cause you
+      to breach a statutory duty. We never withhold your own records, your eFiling access, or what a
+      new adviser needs to meet a statutory deadline.
+    </p>
+    <p>
+      13.5 We keep our files for at least seven years after the engagement or the relevant period
+      ends, or longer if the law, a dispute or an investigation requires. Keep your own copy of
+      everything you need: your legal duty to keep records stays with you.
+    </p>
+  </section>
+
+  <section id="third-parties">
+    <h2><span class="legal-num">14.</span>Third parties</h2>
+    <p>
+      14.1 <strong>Our work is for you only, for the agreed purpose. No one else may rely on it, and we
+      accept no responsibility to anyone else, unless we agree in writing.</strong>
+    </p>
+    <p>14.2 You may not attach our name to a document given to a third party without our written consent.</p>
+  </section>
+
+  <section id="liability">
+    <h2><span class="legal-num">15.</span>Limits on our liability</h2>
+    <div class="legal-callout">
+      <p><strong>This section limits what you can claim from us. Please read it carefully.</strong></p>
+    </div>
+    <p>
+      15.1 <strong>Nothing limits or excludes liability for fraud, wilful misconduct, gross
+      negligence, or anything else the law does not allow to be limited.</strong>
+    </p>
+    <p>
+      15.2 Subject to 15.1, our total liability for all claims arising from an engagement in any
+      12-month period is limited to the amount stated in your engagement letter.
+    </p>
+    <p>15.3 Subject to 15.1, we are not liable for indirect or consequential loss, including loss of profit, business or goodwill.</p>
+    <p>
+      15.4 We are not liable for loss to the extent that it results from incorrect or incomplete
+      information you gave us, late instructions, or not acting on our advice.
+    </p>
+    <p>
+      15.5 Tax, penalties, interest and fines are your responsibility. If we caused a penalty or
+      interest by breaching our agreement, this section applies to that claim. We are not liable
+      for the underlying tax.
+    </p>
+    <p>15.6 Where someone else is also responsible for a loss, our share is limited to the part fairly attributable to us.</p>
+  </section>
+
+  <section id="conflicts">
+    <h2><span class="legal-num">16.</span>Conflicts of interest</h2>
+    <p>
+      We act for many clients, including businesses in the same industry. If we identify a
+      conflict, we will tell you if we can, and apply safeguards, or decline or stop acting.
+    </p>
+  </section>
+
+  <section id="complaints">
+    <h2><span class="legal-num">17.</span>Complaints</h2>
+    <p>
+      17.1 Please send complaints to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. We
+      will acknowledge them within five business days and try to resolve them within 20 business
+      days.
+    </p>
+    <p>
+      17.2 You may also complain to the professional body of the practitioner concerned (SAIT or
+      CIBA). Complaints about a registered tax practitioner's conduct may also go to that body as
+      the practitioner's recognised controlling body, or to SARS.
+    </p>
+  </section>
+
+  <section id="changing">
+    <h2><span class="legal-num">18.</span>Changing accountants</h2>
+    <p>
+      18.1 <strong>Joining us.</strong> Our professional rules may require us to contact your previous
+      accountant before we accept. You authorise that contact. If you do not, we may have to decline.
+    </p>
+    <p>
+      18.2 <strong>Leaving us.</strong> We will answer a new accountant's professional enquiry,
+      release your records and a reasonable handover, and remove our authorities at SARS and CIPC
+      when you ask. We will not hold these back because of unpaid fees, but may charge reasonably
+      for handover work.
+    </p>
+  </section>
+
+  <section id="ending">
+    <h2><span class="legal-num">19.</span>Ending the engagement</h2>
+    <p>19.1 Either of us may end the engagement on the written notice set out in your engagement letter.</p>
+    <p>
+      19.2 Either of us may end it immediately if the other commits a material breach and does not
+      fix it within 10 business days of written notice. You may also end it under any right you
+      have under the Consumer Protection Act.
+    </p>
+    <p>
+      19.3 We may withdraw immediately where the law or our professional rules require or allow it,
+      including under sections 11 and 12, or if you have given us misleading information.
+    </p>
+    <p>
+      19.4 On ending, fees for work done to that date are payable, we will tell you which deadlines
+      we will no longer handle, and our authorities will be withdrawn. Sections 9, 10, 13, 14, 15
+      and 20 continue to apply.
+    </p>
+  </section>
+
+  <section id="general">
+    <h2><span class="legal-num">20.</span>Law and general</h2>
+    <p>20.1 South African law governs our agreement.</p>
+    <p>
+      20.2 Before going to court, we will each try to resolve a dispute by discussion and, if you
+      agree, mediation. Nothing limits a consumer's right to approach a consumer forum, the National
+      Consumer Tribunal or a court under the Consumer Protection Act.
+    </p>
+    <p>
+      20.3 Changes to an engagement must be in writing and accepted by both of us, except changes
+      under sections 8.4 and 10.4.
+    </p>
+    <p>20.4 If any part is unenforceable, the rest stays in force.</p>
+    <p>20.5 Nothing in our agreement takes away a right the law gives you that cannot be waived.</p>
+    <LegalContact />
+  </section>
+</LegalLayout>

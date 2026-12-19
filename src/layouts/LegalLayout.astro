@@ -1,0 +1,65 @@
+---
+/**
+ * Shell for the legal documents. Wraps BaseLayout, so the navbar, footer and
+ * credit strip come from the one place every page uses. The page supplies the
+ * contents list and the numbered <section id> blocks; this file supplies the
+ * hero, the effective date and the sticky contents rail.
+ */
+import BaseLayout from './BaseLayout.astro';
+import { SITE, LEGAL } from '../data/site';
+
+interface Props {
+  title: string;
+  /** Meta description and the line under the heading. */
+  description: string;
+  intro: string;
+  toc: { id: string; label: string }[];
+}
+
+const { title, description, intro, toc } = Astro.props;
+---
+
+<BaseLayout
+  title={`${title} | ${SITE.name}`}
+  description={description}
+  pageClass="page-legal"
+>
+  <section class="hero hero--inner">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1 class="h-display hero-title">{title}</h1>
+          <p class="lede">{intro}</p>
+          <p class="legal-meta">
+            <span><strong>Last updated</strong> {LEGAL.lastUpdated}</span>
+            <span><strong>Version</strong> {LEGAL.version}</span>
+            <span><strong>Issued by</strong> {SITE.legalName}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(1.5rem,3vw,2.5rem)">
+    <div class="container legal-shell">
+      <nav aria-label="On this page">
+        <details class="legal-toc" open>
+          <summary>On this page</summary>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </details>
+      </nav>
+
+      <article class="legal-doc">
+        <slot />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

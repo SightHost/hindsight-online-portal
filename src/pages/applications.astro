@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+
+// Photography is imported rather than linked, so the build resizes it, emits
+// WebP and fingerprints the filenames. See src/assets/photos/README.md.
+import windowWorkspace from '../assets/photos/window-workspace.jpg';
 
 // Status is a typed value so the badge styling can never contradict the wording.
 // The previous build gave the "Coming Soon" HR product the available styling.
@@ -62,8 +67,8 @@ const apps = [
 ---
 
 <BaseLayout
-  title="Applications | Hindsight Online"
-  description="Explore our software applications and digital solutions designed for South African SMEs."
+  title="Accounting & HR Software for SMEs | Hindsight Online"
+  description="Our web-based accounting app, HR and payroll system, and client portal, built for South African small businesses. See what is live and what is coming."
   pageClass="page-applications"
   currentPage="applications"
 >
@@ -115,11 +120,14 @@ const apps = [
   <section class="section section--sunk">
     <div class="container">
       <div class="map-frame">
-        <img
-          src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=80"
+        {/* Full container width, so this is the largest photo on the site. */}
+        <Image
+          src={windowWorkspace}
           alt="A bright office workspace beside a window, with a laptop and notebook"
-          width="1400"
-          height="613"
+          widths={[600, 900, 1200, 1600]}
+          sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)"
+          format="webp"
+          quality={72}
           loading="lazy"
           decoding="async"
           style="width:100%;height:100%;object-fit:cover;"

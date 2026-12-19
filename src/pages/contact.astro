@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Icon } from 'astro-icon/components';
+import { SITE, ADDRESS, ADDRESS_LINE } from '../data/site';
 
 const hours = [
   { day: 'Monday to Friday', time: '08:00 - 17:00' },
@@ -9,14 +10,21 @@ const hours = [
 ];
 
 const MAP_SRC =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.8573433697554!2d28.003611!3d-26.115651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95743e5b1b7e85%3A0x8c8e52a0f3b3a3a3!2s20%20Dover%20St%2C%20Ferndale%2C%20Randburg%2C%202194%2C%20South%20Africa!5e0!3m2!1sen!2sus!4v1234567890123';
+  'https://www.google.com/maps?q=-26.040611,28.013413&z=16&output=embed';
 ---
 
 <BaseLayout
-  title="Contact Us | Hindsight Online"
-  description="Get in touch with Hindsight Online for professional financial and compliance solutions in South Africa."
+  title="Contact Our Sandton Accountants | Hindsight Online"
+  description="Call 010 500 8919 or send us a message. Hindsight Online is at Saint Andrews Office Park, Bryanston. We come back to you within one working day."
   pageClass="page-contact"
   currentPage="contact"
+  schema={[
+    {
+      '@type': 'ContactPage',
+      name: 'Contact Hindsight Online',
+      mainEntity: { '@id': `${SITE.url}/#organization` },
+    },
+  ]}
 >
   {/* 1. Hero: type only */}
   <section class="hero hero--inner">
@@ -43,9 +51,8 @@ const MAP_SRC =
               <div>
                 <h3>Our office</h3>
                 <address>
-                  Unit 1, Randpark Building<br />
-                  20 Dover Street, Ferndale<br />
-                  Randburg, South Africa
+                  {ADDRESS.street}<br />
+                  {ADDRESS.suburb}, {ADDRESS.postalCode}
                 </address>
               </div>
             </div>
@@ -130,6 +137,12 @@ const MAP_SRC =
               <span id="formStatusText"></span>
             </div>
 
+            <p class="form-note">
+              We use your details only to reply to you. See our
+              <a href="/privacy">Privacy Policy</a>.
+              Please do not send ID numbers or documents through this form.
+            </p>
+
             <button type="submit" class="btn btn-primary form-submit" id="formSubmit">
               <span id="formSubmitLabel">Send message</span>
               <Icon name="ph:arrow-right" />
@@ -153,13 +166,13 @@ const MAP_SRC =
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           title="Hindsight Online office location"
-          aria-label="Map showing the location of Hindsight Online at 20 Dover Street, Ferndale, Randburg"
+          aria-label="Map showing the location of Hindsight Online at Saint Andrews Office Park, Bryanston"
         ></iframe>
       </div>
 
       <div class="map-notes">
         <p>
-          <strong>Address.</strong> Unit 1, Randpark Building, 20 Dover Street, Ferndale, Randburg.
+          <strong>Address.</strong> {ADDRESS_LINE}.
         </p>
         <p><strong>Parking.</strong> On-site parking available for visitors.</p>
         <p><strong>Public transport.</strong> Accessible by taxi and bus routes.</p>

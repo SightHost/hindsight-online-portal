@@ -4,11 +4,27 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+# Link-preview fetchers. WhatsApp identifies itself as WhatsApp/2.x, not as
+# facebookexternalhit, so it needs its own rule to read the og:* tags.
+User-agent: WhatsApp
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Allow: /
+
+Sitemap: https://hindsightonline.co.za/sitemap-index.xml

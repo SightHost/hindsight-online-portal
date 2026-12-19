@@ -1,0 +1,199 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalContact from '../components/legal/LegalContact.astro';
+import { SITE, CONTACT, ADDRESS_LINE, LEGAL } from '../data/site';
+
+// Website terms of use. Structure adapted from the Sight Business Solutions
+// Terms of Service (ledger-flow-ifrs-beacon src/shared/pages/legal/Terms.tsx),
+// cut down to what a brochure website needs, plus the supplier information
+// section 43(1) of the Electronic Communications and Transactions Act requires.
+// Terms for the accounting services themselves are on /terms-of-business.
+const toc = [
+  { id: 'about', label: '1. About these terms' },
+  { id: 'who-we-are', label: '2. Who we are' },
+  { id: 'information', label: '3. Information on this website' },
+  { id: 'not-advice', label: '4. Not professional advice' },
+  { id: 'prices', label: '5. Prices and quotes' },
+  { id: 'use', label: '6. Using this website' },
+  { id: 'ip', label: '7. Intellectual property' },
+  { id: 'links', label: '8. Links to other websites' },
+  { id: 'liability', label: '9. Limits on our liability' },
+  { id: 'privacy', label: '10. Privacy' },
+  { id: 'law', label: '11. Law and disputes' },
+  { id: 'changes', label: '12. Changes and contact' },
+];
+---
+
+<LegalLayout
+  title="Website Terms of Use"
+  description="The terms that apply when you use the Hindsight Online website, including the supplier information required by the ECT Act."
+  intro="The terms that apply when you use this website. Our accounting and tax services are covered separately by our Terms of Business and your engagement letter."
+  toc={toc}
+>
+  <section id="about">
+    <h2><span class="legal-num">1.</span>About these terms</h2>
+    <p>
+      These terms apply to your use of {SITE.url.replace('https://', '')} ("this website"). By
+      using this website you accept them. If you do not accept them, please do not use it.
+    </p>
+    <p>
+      These terms cover the website only. When you engage us for services, our
+      <a href="/terms-of-business">Terms of Business</a> and your signed engagement letter apply to
+      that work.
+    </p>
+    <p>
+      Nothing in these terms takes away a right you have under the Consumer Protection Act, 2008 or
+      the Electronic Communications and Transactions Act, 2002 that cannot lawfully be excluded.
+    </p>
+  </section>
+
+  <section id="who-we-are">
+    <h2><span class="legal-num">2.</span>Who we are</h2>
+    <p>
+      Section 43(1) of the Electronic Communications and Transactions Act requires us to give you
+      this information:
+    </p>
+    <dl>
+      <dt>Full name</dt>
+      <dd>{SITE.legalName}, trading as {SITE.name}</dd>
+      <dt>Legal status</dt>
+      <dd>Private company registered in South Africa</dd>
+      <dt>Registration number</dt>
+      <dd>{SITE.registrationNumber}</dd>
+      <dt>Physical address</dt>
+      <dd>{ADDRESS_LINE}, South Africa</dd>
+      <dt>Address for legal notices</dt>
+      <dd>{ADDRESS_LINE}, South Africa, marked for the attention of the director</dd>
+      <dt>Phone</dt>
+      <dd><a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></dd>
+      <dt>Email</dt>
+      <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+      <dt>Website</dt>
+      <dd>{SITE.url.replace('https://', '')}</dd>
+      <dt>Director</dt>
+      <dd>{LEGAL.informationOfficer}</dd>
+      <dt>Professional bodies</dt>
+      <dd>
+        Our practitioners are members of the South African Institute of Tax Professionals (SAIT) and
+        the Chartered Institute of Business Accountants (CIBA), and follow their codes of conduct.
+      </dd>
+      <dt>Group</dt>
+      <dd>Part of the {SITE.parentGroup}</dd>
+    </dl>
+  </section>
+
+  <section id="information">
+    <h2><span class="legal-num">3.</span>Information on this website</h2>
+    <p>
+      We try to keep this website accurate and up to date, but its content is general information
+      and may change without notice. Tax rates, deadlines and rules change often. We do not promise
+      that every page is complete, current or free of errors, and the website may sometimes be
+      unavailable.
+    </p>
+  </section>
+
+  <section id="not-advice">
+    <h2><span class="legal-num">4.</span>Not professional advice</h2>
+    <div class="legal-callout">
+      <p>
+        <strong>
+          Nothing on this website is accounting, tax, legal or financial advice for your situation.
+        </strong>
+        Do not act on it without advice that takes your circumstances into account. A client
+        relationship with us starts only when we accept your engagement in writing.
+      </p>
+    </div>
+    <p>
+      Sending us a message through this website does not make you our client and does not create a
+      duty for us to act. Please do not send confidential documents or ID numbers through the
+      contact form. We will tell you how to send them securely once we have agreed to act.
+    </p>
+  </section>
+
+  <section id="prices">
+    <h2><span class="legal-num">5.</span>Prices and quotes</h2>
+    <p>
+      Package prices on this website are a guide for typical work, in South African rand, per
+      month. Whether VAT applies, and the final price, depend on the scope we agree with you. Other
+      services are quoted per client. A price becomes binding only when it is set out in a written
+      quote or engagement letter that we have both accepted.
+    </p>
+  </section>
+
+  <section id="use">
+    <h2><span class="legal-num">6.</span>Using this website</h2>
+    <p>You may use this website for lawful purposes. You must not:</p>
+    <ul>
+      <li>use it in a way that breaks the law or infringes anyone's rights;</li>
+      <li>try to gain unauthorised access to it, its host or any connected system;</li>
+      <li>interfere with how it works, including by sending malware or overloading it;</li>
+      <li>use the contact form to send spam, unlawful content, or someone else's personal information without a lawful reason; or</li>
+      <li>copy or scrape its content with automated tools, except search engines indexing it in the normal way.</li>
+    </ul>
+  </section>
+
+  <section id="ip">
+    <h2><span class="legal-num">7.</span>Intellectual property</h2>
+    <p>
+      The text, design, logos and other content on this website belong to us or our licensors. You
+      may view and print pages for your own, non-commercial use. You may not otherwise copy,
+      republish or adapt them without our written permission. The names and logos of professional
+      bodies, software providers and partners belong to their owners and appear here to show our
+      memberships and the tools we use.
+    </p>
+  </section>
+
+  <section id="links">
+    <h2><span class="legal-num">8.</span>Links to other websites</h2>
+    <p>
+      This website links to other websites, including the Sight Business Solutions applications,
+      our social media pages and our website developer. We do not control them and are not
+      responsible for their content, availability or privacy practices. A link is not an
+      endorsement of everything on that website.
+    </p>
+  </section>
+
+  <section id="liability">
+    <h2><span class="legal-num">9.</span>Limits on our liability</h2>
+    <p>
+      <strong>
+        To the extent the law allows, we are not liable for any loss or damage arising from your use
+        of this website, from relying on its content, or from it being unavailable.
+      </strong>
+      This includes loss caused by viruses or other harmful material, which we take reasonable steps
+      to prevent but cannot rule out.
+    </p>
+    <p>
+      This clause does not limit liability for gross negligence, fraud or anything else the law does
+      not allow to be limited, and does not limit your rights under the Consumer Protection Act.
+      Our liability for services is dealt with in our Terms of Business and your engagement letter.
+    </p>
+  </section>
+
+  <section id="privacy">
+    <h2><span class="legal-num">10.</span>Privacy</h2>
+    <p>
+      Our <a href="/privacy">Privacy Policy</a> explains how we handle personal information you give
+      us through this website, and our <a href="/cookie-policy">Cookie Policy</a> explains what is
+      stored in your browser.
+    </p>
+  </section>
+
+  <section id="law">
+    <h2><span class="legal-num">11.</span>Law and disputes</h2>
+    <p>
+      South African law governs these terms. If a dispute arises, please contact us first so we can
+      try to resolve it. Otherwise, the South African courts with jurisdiction may hear it. If any
+      part of these terms is unenforceable, the rest stays in force.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="legal-num">12.</span>Changes and contact</h2>
+    <p>
+      We may change these terms by publishing a new version on this page. The date at the top shows
+      when they last changed. Questions about these terms can be sent to:
+    </p>
+    <LegalContact />
+  </section>
+</LegalLayout>
